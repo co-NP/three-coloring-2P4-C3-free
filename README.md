@@ -67,3 +67,7 @@ For a 5-cycle C, the set of exposed vertices depends only on which vertex of C r
 
 - The random seeds of the adversarial searches were not recorded. Their parameters are at the top of each log.
 - The command lines for some one-off checks were not recorded. For those the table names the module, and its docstring gives the usage.
+
+## License
+
+The code and data in this repository are released under the MIT License (see `LICENSE`). The file `code/expand/expand.patch` modifies code by J. Goedgebeur and J. Jooken, which is not covered by this license.
