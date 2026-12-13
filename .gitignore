@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.o
+code/gen/geng_*
+code/expand/expand

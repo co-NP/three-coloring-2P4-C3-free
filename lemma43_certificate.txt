@@ -1,0 +1,90 @@
+Part 1 (Lemma 4.1): 196 ordered type pairs checked; mismatches: 0
+Part 2 (claim P6): 81 type combinations; witness failures: 0; rows used: {1: 10, 2: 11, 3: 12, 4: 14, 5: 1, 6: 7, 7: 1, 8: 1, 9: 6, 10: 1, 11: 1, 12: 1, 13: 1, 14: 5, 15: 9}
+u=A1  w=D   v=A1  e=A5  o=A4  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=A1  w=D   v=A1  e=A5  o=B3  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=A1  w=D   v=D   e=A5  o=A4  -> row  9: OK   2P4 c0-c1-u-e | c3-c4-o-v (16 cross pairs non-adjacent)
+u=A1  w=D   v=D   e=A5  o=B3  -> row  9: OK   2P4 c0-c1-u-e | c3-c4-o-v (16 cross pairs non-adjacent)
+u=A1  w=D   v=D   e=A5  o=B5  -> row  9: OK   2P4 c0-c1-u-e | c3-c4-o-v (16 cross pairs non-adjacent)
+u=A6  w=D   v=A1  e=A3  o=A4  -> row  1: OK   2P4 c0-c1-v-w | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=A6  w=D   v=A1  e=A3  o=B3  -> row  1: OK   2P4 c0-c1-v-w | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=A6  w=D   v=A1  e=A5  o=A4  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=A6  w=D   v=A1  e=A5  o=B3  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=A6  w=D   v=A1  e=B4  o=A4  -> row 12: OK   2P4 c0-c6-u-w | c2-c3-c4-o (16 cross pairs non-adjacent)
+u=A6  w=D   v=A1  e=B4  o=B3  -> row  6: OK   2P4 c0-c6-c5-e | c2-o-v-w (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=A3  o=A4  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=A3  o=B3  -> row  7: OK   2P4 c1-c2-o-v | c5-c6-u-e (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=A3  o=B5  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=A5  o=A4  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=A5  o=B3  -> row  6: OK   2P4 c0-c6-c5-e | c2-o-v-w (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=A5  o=B5  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=B4  o=A4  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=B4  o=B3  -> row  6: OK   2P4 c0-c6-c5-e | c2-o-v-w (16 cross pairs non-adjacent)
+u=A6  w=D   v=D   e=B4  o=B5  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=B0  w=D   v=A1  e=A5  o=A4  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=B0  w=D   v=A1  e=A5  o=B3  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=B0  w=D   v=D   e=A5  o=A4  -> row  9: OK   2P4 c0-c1-u-e | c3-c4-o-v (16 cross pairs non-adjacent)
+u=B0  w=D   v=D   e=A5  o=B3  -> row  9: OK   2P4 c0-c1-u-e | c3-c4-o-v (16 cross pairs non-adjacent)
+u=B0  w=D   v=D   e=A5  o=B5  -> row  9: OK   2P4 c0-c1-u-e | c3-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=A3  o=A4  -> row  1: OK   2P4 c0-c1-w-v | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=A3  o=B3  -> row  1: OK   2P4 c0-c1-w-v | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=A3  o=B5  -> row  1: OK   2P4 c0-c1-w-v | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=A5  o=A4  -> row  2: OK   2P4 c0-c1-w-v | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=A5  o=B3  -> row  2: OK   2P4 c0-c1-w-v | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=A5  o=B5  -> row  2: OK   2P4 c0-c1-w-v | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=B2  o=A4  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=B2  o=B3  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=B2  o=B5  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=B4  o=A4  -> row 10: OK   2P4 c2-c1-w-u | c6-c5-c4-o (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=B4  o=B3  -> row  6: OK   2P4 c0-c6-c5-e | c2-o-v-w (16 cross pairs non-adjacent)
+u=D   w=A1  v=D   e=B4  o=B5  -> row 11: OK   2P4 c2-c3-e-u | c0-c6-o-v (16 cross pairs non-adjacent)
+u=D   w=A6  v=D   e=A3  o=A4  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=D   w=A6  v=D   e=A3  o=B3  -> row  8: OK   2P4 c1-c0-c6-w | e-c3-c4-o (16 cross pairs non-adjacent)
+u=D   w=A6  v=D   e=A3  o=B5  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=D   w=A6  v=D   e=A5  o=A4  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=A6  v=D   e=A5  o=B3  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=A6  v=D   e=A5  o=B5  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=A6  v=D   e=B2  o=A4  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=A6  v=D   e=B2  o=B3  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=A6  v=D   e=B2  o=B5  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=A6  v=D   e=B4  o=A4  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=A6  v=D   e=B4  o=B3  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=A6  v=D   e=B4  o=B5  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=B0  v=D   e=A3  o=A4  -> row  1: OK   2P4 c0-c1-w-v | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=B0  v=D   e=A3  o=B3  -> row  1: OK   2P4 c0-c1-w-v | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=B0  v=D   e=A3  o=B5  -> row  1: OK   2P4 c0-c1-w-v | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=B0  v=D   e=A5  o=A4  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=B0  v=D   e=A5  o=B3  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=B0  v=D   e=A5  o=B5  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=B0  v=D   e=B2  o=A4  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=B0  v=D   e=B2  o=B3  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=B0  v=D   e=B2  o=B5  -> row 15: OK   2P4 c0-c1-e-u | c5-c4-o-v (16 cross pairs non-adjacent)
+u=D   w=B0  v=D   e=B4  o=A4  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=B0  v=D   e=B4  o=B3  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=B0  v=D   e=B4  o=B5  -> row  3: OK   closed walk of length 5 u w c6 c5 e
+u=D   w=D   v=A1  e=A3  o=A4  -> row  1: OK   2P4 c0-c1-v-w | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=D   v=A1  e=A3  o=B3  -> row  1: OK   2P4 c0-c1-v-w | c5-c4-c3-e (16 cross pairs non-adjacent)
+u=D   w=D   v=A1  e=A5  o=A4  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=D   w=D   v=A1  e=A5  o=B3  -> row  2: OK   2P4 c0-c1-v-w | c3-c4-c5-e (16 cross pairs non-adjacent)
+u=D   w=D   v=A1  e=B2  o=A4  -> row 14: OK   2P4 e-u-w-v | c4-c5-c6-c0 (16 cross pairs non-adjacent)
+u=D   w=D   v=A1  e=B2  o=B3  -> row 14: OK   2P4 e-u-w-v | c4-c5-c6-c0 (16 cross pairs non-adjacent)
+u=D   w=D   v=A1  e=B4  o=A4  -> row 13: OK   2P4 c4-c3-e-u | c6-c0-c1-v (16 cross pairs non-adjacent)
+u=D   w=D   v=A1  e=B4  o=B3  -> row  6: OK   2P4 c0-c6-c5-e | c2-o-v-w (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=A3  o=A4  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=A3  o=B3  -> row  5: OK   2P4 o-v-w-u | c5-c6-c0-c1 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=A3  o=B5  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=A5  o=A4  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=A5  o=B3  -> row  6: OK   2P4 c0-c6-c5-e | c2-o-v-w (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=A5  o=B5  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=B2  o=A4  -> row 14: OK   2P4 e-u-w-v | c4-c5-c6-c0 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=B2  o=B3  -> row 14: OK   2P4 e-u-w-v | c4-c5-c6-c0 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=B2  o=B5  -> row 14: OK   2P4 e-u-w-v | c4-c5-c6-c0 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=B4  o=A4  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=B4  o=B3  -> row  6: OK   2P4 c0-c6-c5-e | c2-o-v-w (16 cross pairs non-adjacent)
+u=D   w=D   v=D   e=B4  o=B5  -> row  4: OK   2P4 o-v-w-u | c0-c1-c2-c3 (16 cross pairs non-adjacent)
+(O1) A1: E-neighbour types ['A5'], O-neighbour types ['A4', 'B3'], neighbours among c2..c5 []: as stated
+(O1) A6: E-neighbour types ['A3', 'A5', 'B4'], O-neighbour types [], neighbours among c2..c5 []: as stated
+(O1) B0: E-neighbour types ['A5'], O-neighbour types [], neighbours among c2..c5 []: as stated
+(O2) adjacent type pairs within A1, A6, B0: none
+(P1) E: adjacent type pairs none; types adjacent to its cycle vertices none
+(P1) O: adjacent type pairs none; types adjacent to its cycle vertices none
+Part 3 ((O1), (O2), (P1)): PASS

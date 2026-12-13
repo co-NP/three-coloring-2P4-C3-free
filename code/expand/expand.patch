@@ -1,0 +1,130 @@
+--- a/generateKVertexCriticalGraphs.c
++++ b/generateKVertexCriticalGraphs.c
+@@ -52,6 +52,8 @@
+     int nbColors;
+     int modulo;
+     int remainder;
++    int seedCycle;
++    int splitLevel;
+ };
+ 
+ //  Struct keeping counters
+@@ -104,6 +106,9 @@
+ 
+ // Indicates the actual number of Fs after input has been read
+ int FCtr;
++
++// res/mod splitting of the search tree
++long long splitCounter=0;
+ 
+ #define INITIALCAPACITY 1
+ // only look for similar graphs with order at most MAXSUBGRAPHORDER
+@@ -336,6 +341,7 @@
+     graphString[pointer++] = '\n';
+     graphString[pointer++] = '\0';
+     printf("%s", graphString);
++    fflush(stdout);
+ }
+ 
+ /************************************************************************************/
+@@ -1068,7 +1074,13 @@
+         if(graphColorable && !isPresent)
+         {
+             counters->nOfNonTerminatingGraphs[currVertex]++;
+-            addVertex(g,sgl,currVertex+1,numberOfVertices,ctr,options,counters);
++            bool mine=true;
++            if(currVertex==options->splitLevel)
++            {
++                mine = ((splitCounter % options->modulo) == options->remainder);
++                splitCounter++;
++            }
++            if(mine) addVertex(g,sgl,currVertex+1,numberOfVertices,ctr,options,counters);
+         }
+     }
+ 
+@@ -1202,7 +1214,7 @@
+         return;
+     }
+     int nbColors=options->nbColors;
+-    if(currVertex>maxReached) maxReached=currVertex;
++    if(currVertex>maxReached) { maxReached=currVertex; fprintf(stderr,"[progress] new depth %d at %.1f s\n",currVertex,(double)clock()/CLOCKS_PER_SEC); fflush(stderr); }
+     if(currVertex==numberOfVertices) return;
+     bitset validEndPoints=compl(EMPTY,currVertex);
+ 
+@@ -1680,7 +1692,8 @@
+     }*/
+ 
+     
+-    int s=2;
++    int cyc=options->seedCycle;
++    fprintf(stderr,"Seed: induced C%d\n",cyc);
+     initializeSimilarGraphsList(&sgl);
+     for(int i=0; i<MAXVERTICES; i++)
+     {
+@@ -1688,9 +1701,9 @@
+         pathQueueEnd[i]=-1;
+     }
+     emptyGraph(&g);
+-    for(int i=0; i<2*s+1; i++)
++    for(int i=0; i<cyc; i++)
+     {
+-        addEdge(&g,i,(i+1)%(2*s+1));
++        addEdge(&g,i,(i+1)%cyc);
+     }
+     /*addEdge(&g,3,5);
+     addEdge(&g,3,6);
+@@ -1743,7 +1756,7 @@
+     addEdge(&g,2,12);*/
+     //addVertex(&g,&sgl,2*s+1,numberOfVertices,&ctr,options,counters);
+     bitset validEndPoints=0LL;
+-    addEdgesInAllPossibleWays(&g,&sgl,4,numberOfVertices,&ctr,options,numberOfVertices,&validEndPoints,0,counters,-2,-2);
++    addEdgesInAllPossibleWays(&g,&sgl,cyc-1,numberOfVertices,&ctr,options,numberOfVertices,&validEndPoints,0,counters,-2,-2);
+ 
+ 
+ 
+@@ -1775,6 +1788,7 @@
+ 
+     fprintf(stderr,"ctr: %d\n",ctr);
+     fprintf(stderr,"maxReached: %d\n",maxReached);
++    fprintf(stderr,"splitCounter: %lld (level %d, res %d mod %d)\n",splitCounter,options->splitLevel,options->remainder,options->modulo);
+     freeSimilarGraphsList(&sgl);
+     free(g.adjacencyList);
+     free(g.verticesOfDeg);
+@@ -1789,7 +1803,9 @@
+         {.pathLength = -1,
+          .nbColors = -1,
+          .remainder = 0,
+-         .modulo = 1};
++         .modulo = 1,
++         .seedCycle = 5,
++         .splitLevel = -1};
+     char *graphClass = "";
+     while(1) {
+         int option_index = 0;
+@@ -1799,13 +1815,25 @@
+             {"number-colors", required_argument, NULL, 'k'},
+             {"help", no_argument, NULL, 'h'},
+         };
+-        opt = getopt_long(argc, argv, "bcd:D:l:k:eg:hpX:", long_options, &option_index);
++        opt = getopt_long(argc, argv, "bc:s:m:r:d:D:l:k:eg:hpX:", long_options, &option_index);
+         if(opt == -1) break;
+         char *ptr;
+         switch(opt) {
+             case 'l':
+                 options.pathLength = strtol(optarg, &ptr, 10);
+                 break;
++            case 's':
++                options.splitLevel = strtol(optarg, &ptr, 10);
++                break;
++            case 'm':
++                options.modulo = strtol(optarg, &ptr, 10);
++                break;
++            case 'r':
++                options.remainder = strtol(optarg, &ptr, 10);
++                break;
++            case 'c':
++                options.seedCycle = strtol(optarg, &ptr, 10);
++                break;
+             case 'k':
+                 options.nbColors = strtol(optarg, &ptr, 10);
+                 break;
