@@ -58,8 +58,8 @@ The forbidden graphs are not part of the patch. They are read from the input fil
 | No induced P4 leaving at most two vertices undominated, n = 18 | `crit3/adversarial.py`, `crit3/extremal_p4.py` | the graph6 code printed in the paper |
 | Data for problems (A) and (B) of Section 6.3 | `crit3/anchors2.py`, `crit3/mq.py` | |
 | Expansion search for case (B) (Section 8) | `python3 -m crit3.searchB MAXN --smart` | |
-| Question 8.2 (homomorphism to C5) | `python3 -m crit3.hom 5 FILE...` | |
-| Question 8.3 (strict balance) | `python3 -m crit3.balanced FILE...` | |
+| Question 2 (homomorphism to C5) | `python3 -m crit3.hom 5 FILE...` | |
+| Question 3 (strict balance) | `python3 -m crit3.balanced FILE...` | |
 
 ## τ_exp over all colorings
 
