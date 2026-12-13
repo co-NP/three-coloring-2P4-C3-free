@@ -1,0 +1,15 @@
+params: seedfile=../../../../data/clean/seeds_n14_minR2.g6 beam=229 steps=40 samples=200 rngseed=1 obj=tauexp python=3.9.6
+start: n=14 beam=229 best (tau_exp,minR)=(2, 2)
+n=15: 2489 clean extensions, (tau_exp,minR) distribution {(1, 0): 206, (1, 1): 640, (1, 2): 65, (2, 0): 145, (2, 1): 1118, (2, 2): 315}
+n=16: 2524 clean extensions, (tau_exp,minR) distribution {(1, 0): 243, (1, 1): 249, (1, 2): 10, (2, 0): 300, (2, 1): 1383, (2, 2): 339}
+n=17: 2072 clean extensions, (tau_exp,minR) distribution {(1, 0): 110, (1, 1): 129, (1, 2): 8, (2, 0): 264, (2, 1): 1311, (2, 2): 250}
+n=18: 1279 clean extensions, (tau_exp,minR) distribution {(1, 0): 65, (1, 1): 64, (1, 2): 13, (2, 0): 159, (2, 1): 773, (2, 2): 205}
+n=19: 848 clean extensions, (tau_exp,minR) distribution {(1, 0): 77, (1, 1): 56, (1, 2): 44, (2, 0): 76, (2, 1): 398, (2, 2): 197}
+n=20: 504 clean extensions, (tau_exp,minR) distribution {(1, 0): 79, (1, 1): 23, (1, 2): 54, (2, 0): 51, (2, 1): 231, (2, 2): 66}
+n=21: 330 clean extensions, (tau_exp,minR) distribution {(1, 0): 112, (1, 1): 5, (2, 0): 56, (2, 1): 134, (2, 2): 23}
+n=22: 150 clean extensions, (tau_exp,minR) distribution {(1, 0): 125, (1, 1): 2, (2, 0): 19, (2, 1): 4}
+n=23: 513 clean extensions, (tau_exp,minR) distribution {(1, 0): 505, (1, 1): 1, (2, 0): 7}
+n=24: 672 clean extensions, (tau_exp,minR) distribution {(1, 0): 655, (1, 1): 1, (2, 0): 16}
+n=25: 630 clean extensions, (tau_exp,minR) distribution {(1, 0): 585, (1, 1): 1, (2, 0): 44}
+n=26: 620 clean extensions, (tau_exp,minR) distribution {(1, 0): 515, (1, 1): 1, (2, 0): 104}
+n=27: 658 clean extensions, (tau_exp,minR) distribution {(1, 0): 399, (2, 0): 259}

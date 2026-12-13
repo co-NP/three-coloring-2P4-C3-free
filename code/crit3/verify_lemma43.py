@@ -153,7 +153,7 @@ def choose_row(t):
 
 
 def witness(row, t):
-    """The contradiction listed in Table 1 for this row ('x' = the vertex of {w,v} adjacent
+    """The contradiction listed in Table 2 of the paper (the table of (P6) cases) for this row ('x' = the vertex of {w,v} adjacent
     to c1, 'y' = the other)."""
     x = "w" if t["w"] in ("A1", "B0") else "v"
     y = "v" if x == "w" else "w"

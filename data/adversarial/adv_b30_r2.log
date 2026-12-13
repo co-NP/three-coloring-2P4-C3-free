@@ -1,0 +1,13 @@
+params: seedfile=../data/seeds_n14_minR2.g6 beam=30 steps=40 samples=200 rngseed=2 obj=tauexp python=3.9.6
+start: n=14 beam=30 best (tau_exp,minR)=(2, 2)
+n=15: 326 clean extensions, (tau_exp,minR) distribution {(1, 0): 31, (1, 1): 56, (1, 2): 2, (2, 0): 21, (2, 1): 164, (2, 2): 52}
+n=16: 359 clean extensions, (tau_exp,minR) distribution {(1, 0): 17, (1, 1): 17, (1, 2): 4, (2, 0): 49, (2, 1): 219, (2, 2): 53}
+n=17: 290 clean extensions, (tau_exp,minR) distribution {(1, 0): 12, (1, 1): 25, (2, 0): 25, (2, 1): 189, (2, 2): 39}
+n=18: 171 clean extensions, (tau_exp,minR) distribution {(1, 0): 3, (1, 1): 6, (2, 0): 14, (2, 1): 120, (2, 2): 28}
+n=19: 111 clean extensions, (tau_exp,minR) distribution {(1, 1): 2, (2, 0): 11, (2, 1): 78, (2, 2): 20}
+n=20: 80 clean extensions, (tau_exp,minR) distribution {(2, 1): 45, (2, 2): 35}
+n=21: 73 clean extensions, (tau_exp,minR) distribution {(2, 1): 40, (2, 2): 33}
+n=22: 45 clean extensions, (tau_exp,minR) distribution {(2, 1): 23, (2, 2): 22}
+n=23: 30 clean extensions, (tau_exp,minR) distribution {(2, 1): 16, (2, 2): 14}
+n=24: 9 clean extensions, (tau_exp,minR) distribution {(2, 1): 9}
+no valid clean extensions; stop

@@ -5,7 +5,12 @@ stays (2P4,C3)-free and clean (min degree >= 3, no dominated pair, biconnected,
 no edge cutset), choosing among sampled valid extensions one that maximises
 (minR, gamma), where minR = min over induced P4 P of |V - N[P]|.  Beam search.
 
-Usage: python3 -m crit3.adversarial SEEDFILE BEAM STEPS SAMPLES RNGSEED
+Usage: python3 -m crit3.adversarial SEEDFILE BEAM STEPS SAMPLES RNGSEED [OBJ [DUMPFILE]]
+
+OBJ is minR (default), gamma, residual or tauexp.  With OBJ = tauexp the score is
+(tau_exp, minR), where tau_exp is the largest value over all induced 5-cycles and
+colourings.  If DUMPFILE is given, every clean extension evaluated is appended to
+it in graph6 format (one line per evaluation, not reduced up to isomorphism).
 
 Author: Shahid Hussain
 """
@@ -108,13 +113,28 @@ def score(adj):
 FOUND = set()
 
 
-def main(seedfile, beam, steps, samples, rseed):
+LABEL = {
+    "minR": "(minR,gamma)",
+    "gamma": "(gamma,minR)",
+    "residual": "(residual,minR)",
+    "tauexp": "(tau_exp,minR)",
+}
+
+
+def main(seedfile, beam, steps, samples, rseed, dump=None):
     rng = random.Random(rseed)
+    lab = LABEL[OBJ]
+    print(
+        f"params: seedfile={seedfile} beam={beam} steps={steps} samples={samples} "
+        f"rngseed={rseed} obj={OBJ} python={sys.version.split()[0]}",
+        flush=True,
+    )
+    out = open(dump, "a") if dump else None
     seeds = [masks(from_g6(l)) for l in open(seedfile) if l.strip()]
     rng.shuffle(seeds)
     pool = [(score(a), a) for a in seeds[:beam]]
     record = max(s for s, _ in pool)
-    print(f"start: n={len(pool[0][1])} beam={len(pool)} best (minR,gamma)={record}", flush=True)
+    print(f"start: n={len(pool[0][1])} beam={len(pool)} best {lab}={record}", flush=True)
     for step in range(steps):
         cand = []
         for _, a in pool:
@@ -132,11 +152,13 @@ def main(seedfile, beam, steps, samples, rseed):
         for s, _ in cand:
             dist[s] = dist.get(s, 0) + 1
         print(
-            f"n={n}: {len(cand)} clean extensions, (minR,gamma) distribution {dict(sorted(dist.items()))}",
+            f"n={n}: {len(cand)} clean extensions, {lab} distribution {dict(sorted(dist.items()))}",
             flush=True,
         )
         for sc, b in cand:
             g6 = to_g6(adj_to_graph(b))
+            if out:
+                out.write(g6 + "\n")
             hit = (
                 (sc[0] >= 3)
                 if OBJ in ("residual", "tauexp")
@@ -149,16 +171,21 @@ def main(seedfile, beam, steps, samples, rseed):
             if hit:
                 if g6 not in FOUND:
                     FOUND.add(g6)
-                    print(
-                        "   FOUND",
-                        "(gamma,minR)" if OBJ == "gamma" else "(minR,gamma)",
-                        sc,
-                        g6,
-                        flush=True,
-                    )
+                    print("   FOUND", lab, sc, g6, flush=True)
+        if out:
+            out.flush()
+    if out:
+        out.close()
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 6:
         OBJ = sys.argv[6]
-    main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]))
+    main(
+        sys.argv[1],
+        int(sys.argv[2]),
+        int(sys.argv[3]),
+        int(sys.argv[4]),
+        int(sys.argv[5]),
+        sys.argv[7] if len(sys.argv) > 7 else None,
+    )
