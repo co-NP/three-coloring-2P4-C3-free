@@ -65,6 +65,19 @@
 >Z clean graphs 927604, with tau_exp >= 3: 0
 >Z clean graphs 1381774, with tau_exp >= 3: 0
 >Z clean graphs 1618475, with tau_exp >= 3: 1
+== t2n15
+>Z clean graphs 253587, with tau_exp >= 2: 56806
+>Z clean graphs 181423, with tau_exp >= 2: 33715
+>Z clean graphs 244240, with tau_exp >= 2: 60503
+>Z clean graphs 235887, with tau_exp >= 2: 56016
+>Z clean graphs 189743, with tau_exp >= 2: 33907
+>Z clean graphs 181025, with tau_exp >= 2: 34331
+>Z clean graphs 227355, with tau_exp >= 2: 45014
+>Z clean graphs 182245, with tau_exp >= 2: 42235
+>Z clean graphs 174560, with tau_exp >= 2: 29668
+>Z clean graphs 217693, with tau_exp >= 2: 50698
+>Z clean graphs 220728, with tau_exp >= 2: 48804
+>Z clean graphs 186983, with tau_exp >= 2: 45717
 == kept graphs, n = 16
 O???E?oBDOJ?SeTaFwE\?
 O???C@?MDGAg{?ZoE{?T[

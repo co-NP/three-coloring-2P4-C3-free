@@ -9,7 +9,7 @@ G_k: cycle c0..c4; for j in [k]: p_j ~ c0,c2;  q_j ~ c1,c3;  t_j ~ c1;  u_j ~ c2
   python3 -m crit3.gk_checks seed K    : for every induced C5 C' of G_K, some proper colouring of C' survives
                                          unit propagation and leaves every r_j whose index is not used by C'
                                          with three colours (the paper uses K = 1, ..., 7)
-  python3 -m crit3.gk_checks sigma 7   : Theorem 6.8(d) as a check: for the colouring sigma (c = 1,2,1,2,3; P,U: 2;
+  python3 -m crit3.gk_checks sigma 7   : Theorem 6.9(d) as a check: for the colouring sigma (c = 1,2,1,2,3; P,U: 2;
                                          Q,T: 1; R: 3), propagation from sigma on 300 random sets of each size
                                          1, 3, 5, 8, 12 in G_4, G_6, G_8 (random seed 1) and on every induced C5
                                          of G_K gives no empty list and leaves every r_j with untouched index
