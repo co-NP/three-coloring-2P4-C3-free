@@ -22,6 +22,9 @@
  *   -DNO2P4FILTER : drop the 2P4 test (used only for validation runs).
  *   -DCOLOURABLE  : instead output every 3-colourable (2P4,C3)-free graph
  *                   (used for validation / counting the class itself).
+ *   -DCLEAN -DTAUEXP [-DTAUMIN=t] : run with geng -tCd3; output the clean graphs (no dominated
+ *                   pair, no edge cutset) with tau_exp >= t (default 3) for some induced
+ *                   5-cycle and colouring; the counts are printed to stderr at exit.
  */
 #include "gtools.h"
 
@@ -137,6 +140,78 @@ static int has_c5_with(int v) {
     return 0;
 }
 
+#ifdef TAUEXP
+/* ---------- tau_exp >= TAUMIN for some induced 5-cycle and colouring ----------
+ * For a cycle c0..c4 and the colouring with the unique colour at c_j, a vertex outside C
+ * with two neighbours on C is forced iff its two cycle neighbours get different colours.
+ * X = vertices at distance >= 2 from C with no forced neighbour.  tau_exp = least number of
+ * vertices whose closed neighbourhoods cover X.  Returns 1 iff some (C, j) has tau_exp >= TAUMIN
+ * (TAUMIN is 2 or 3). */
+#ifndef TAUMIN
+#define TAUMIN 3
+#endif
+static long long n_clean = 0, n_hit = 0;
+static void report(void) { fprintf(stderr, ">Z clean graphs %lld, with tau_exp >= %d: %lld\n", n_clean, TAUMIN, n_hit); }
+static int tau_hit(int n, mask_t all)
+{
+    mask_t cn[32];
+    int c[5], j, i, v;
+    for (v = 0; v < n; ++v) cn[v] = adj[v] | ((mask_t)1 << v);
+    for (c[0] = 0; c[0] < n; ++c[0])
+     for (mask_t A1 = adj[c[0]]; A1; A1 &= A1 - 1) { c[1] = __builtin_ctz(A1);
+      for (mask_t A2 = adj[c[1]] & ~((mask_t)1 << c[0]); A2; A2 &= A2 - 1) { c[2] = __builtin_ctz(A2);
+       for (mask_t A3 = adj[c[2]] & ~((mask_t)1 << c[1]); A3; A3 &= A3 - 1) { c[3] = __builtin_ctz(A3);
+        if (c[3] == c[0]) continue;
+        /* c4: common neighbour of c3 and c0, different from c1, c2 (triangle-free => induced) */
+        for (mask_t A4 = adj[c[3]] & adj[c[0]] & ~((mask_t)1 << c[2]) & ~((mask_t)1 << c[1]); A4; A4 &= A4 - 1) {
+         c[4] = __builtin_ctz(A4);
+         if (!(c[0] < c[1] && c[0] < c[2] && c[0] < c[3] && c[0] < c[4] && c[1] < c[4])) continue;
+         mask_t Cm = 0, N1 = 0;
+         for (i = 0; i < 5; ++i) Cm |= (mask_t)1 << c[i];
+         for (i = 0; i < 5; ++i) N1 |= adj[c[i]];
+         N1 &= ~Cm;
+         mask_t N2 = all & ~Cm & ~N1;
+         if (!N2) continue;
+         for (j = 0; j < 5; ++j) {
+            int col[5];
+            for (i = 0; i < 5; ++i) { int d = (i - j + 5) % 5; col[i] = (d == 0) ? 2 : (d % 2); }
+            mask_t forced = 0;
+            for (mask_t W = N1; W; W &= W - 1) {
+                int w = __builtin_ctz(W);
+                mask_t on = adj[w] & Cm;
+                if (__builtin_popcount(on) == 2) {
+                    int x = -1, y = -1;
+                    for (i = 0; i < 5; ++i) if (on >> c[i] & 1) { if (x < 0) x = i; else y = i; }
+                    if (col[x] != col[y]) forced |= (mask_t)1 << w;
+                }
+            }
+            mask_t X = 0;
+            for (mask_t W = N2; W; W &= W - 1) {
+                int x = __builtin_ctz(W);
+                if (!(adj[x] & forced)) X |= (mask_t)1 << x;
+            }
+            if (!X) continue;
+            /* is X covered by TAUMIN-1 closed neighbourhoods? */
+            int covered = 0;
+#if TAUMIN == 2
+            for (int a = 0; a < n && !covered; ++a) if ((cn[a] & X) == X) covered = 1;
+#else
+            for (int a = 0; a < n && !covered; ++a) {
+                mask_t rest = X & ~cn[a];
+                if (!rest) { covered = 1; break; }
+                for (int b = a + 1; b < n; ++b) if ((cn[b] & rest) == rest) { covered = 1; break; }
+            }
+#endif
+            if (!covered) return 1;
+         }
+        }
+       }
+      }
+     }
+    return 0;
+}
+#endif
+
 int critprune(graph *g, int n, int maxn) {
     mask_t all = (n == 32) ? ~(mask_t)0 : (((mask_t)1 << n) - 1);
     int v;
@@ -160,6 +235,33 @@ int critprune(graph *g, int n, int maxn) {
         for (u2 = 0; u2 < n; ++u2)
             for (w2 = 0; w2 < n; ++w2)
                 if (u2 != w2 && !(adj[u2] >> w2 & 1) && (adj[u2] & ~adj[w2]) == 0) return 1;
+#ifdef TAUEXP
+        {
+            static int reg = 0;
+            mask_t all2 = (n == 32) ? ~(mask_t)0 : (((mask_t)1 << n) - 1);
+            int a1;
+            if (!reg) { atexit(report); reg = 1; }
+            for (a1 = 0; a1 < n; ++a1) {
+                mask_t nb = adj[a1] & ~(((mask_t)2 << a1) - 1);
+                for (; nb; nb &= nb - 1) {
+                    int b1 = __builtin_ctz(nb);
+                    mask_t rest = all2 & ~((mask_t)1 << a1) & ~((mask_t)1 << b1);
+                    mask_t seen = (mask_t)1 << __builtin_ctz(rest), fr = seen;
+                    while (fr) {
+                        mask_t nx = 0, f;
+                        for (f = fr; f; f &= f - 1) nx |= adj[__builtin_ctz(f)];
+                        nx &= rest & ~seen;
+                        seen |= nx; fr = nx;
+                    }
+                    if (seen != rest) return 1;   /* edge cutset */
+                }
+            }
+            ++n_clean;
+            if (!tau_hit(n, all2)) return 1;
+            ++n_hit;
+            return 0;
+        }
+#endif
 #ifdef GAMMA5
         /* also reject graphs with a cutset formed by two adjacent vertices,
            and keep only graphs with domination number >= 5 */

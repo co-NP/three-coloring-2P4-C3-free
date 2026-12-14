@@ -3,3 +3,4 @@ __pycache__/
 *.o
 code/gen/geng_*
 code/expand/expand
+code/gen/tau_harness

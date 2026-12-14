@@ -34,3 +34,12 @@ geng_gamma5: critprune.c
 
 geng_class: critprune.c
 	$(CC) $(CFLAGS) -DPRUNE=critprune -DCLASSALL -o $@ $(NAUTY)/geng.c critprune.c $(OBJS)
+
+geng_tau3: critprune.c
+	$(CC) $(CFLAGS) -DPRUNE=critprune -DCLEAN -DTAUEXP -DTAUMIN=3 -o $@ $(NAUTY)/geng.c critprune.c $(OBJS)
+
+geng_tau2: critprune.c
+	$(CC) $(CFLAGS) -DPRUNE=critprune -DCLEAN -DTAUEXP -DTAUMIN=2 -o $@ $(NAUTY)/geng.c critprune.c $(OBJS)
+
+tau_harness: tau_harness.c critprune.c
+	$(CC) $(CFLAGS) -DTAUMIN=3 -o $@ tau_harness.c $(OBJS)

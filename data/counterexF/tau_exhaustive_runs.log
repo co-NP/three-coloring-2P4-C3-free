@@ -1,0 +1,70 @@
+# Exhaustive runs of gen/geng_tau3 (and geng_tau2 for the control), 12 parts each (res/mod), via gen/run_tau.sh.
+# nauty 2.9.3, WORDSIZE=32, geng -tCd3 -q.  Per part: the stderr line '>Z clean graphs C, with tau_exp >= t: H' printed by the prune hook.
+== t3n13
+>Z clean graphs 1919, with tau_exp >= 3: 0
+>Z clean graphs 2253, with tau_exp >= 3: 0
+>Z clean graphs 1934, with tau_exp >= 3: 0
+>Z clean graphs 2833, with tau_exp >= 3: 0
+>Z clean graphs 2772, with tau_exp >= 3: 0
+>Z clean graphs 2262, with tau_exp >= 3: 0
+>Z clean graphs 2375, with tau_exp >= 3: 0
+>Z clean graphs 2030, with tau_exp >= 3: 0
+>Z clean graphs 1834, with tau_exp >= 3: 0
+>Z clean graphs 1904, with tau_exp >= 3: 0
+>Z clean graphs 2215, with tau_exp >= 3: 0
+>Z clean graphs 2512, with tau_exp >= 3: 0
+== t3n14
+>Z clean graphs 28207, with tau_exp >= 3: 0
+>Z clean graphs 23948, with tau_exp >= 3: 0
+>Z clean graphs 24951, with tau_exp >= 3: 0
+>Z clean graphs 26254, with tau_exp >= 3: 0
+>Z clean graphs 25944, with tau_exp >= 3: 0
+>Z clean graphs 20241, with tau_exp >= 3: 0
+>Z clean graphs 29505, with tau_exp >= 3: 0
+>Z clean graphs 19830, with tau_exp >= 3: 0
+>Z clean graphs 27155, with tau_exp >= 3: 0
+>Z clean graphs 19671, with tau_exp >= 3: 0
+>Z clean graphs 29086, with tau_exp >= 3: 0
+>Z clean graphs 29015, with tau_exp >= 3: 0
+== t2n14
+>Z clean graphs 28207, with tau_exp >= 2: 3993
+>Z clean graphs 23948, with tau_exp >= 2: 3839
+>Z clean graphs 24951, with tau_exp >= 2: 3755
+>Z clean graphs 26254, with tau_exp >= 2: 2856
+>Z clean graphs 25944, with tau_exp >= 2: 3769
+>Z clean graphs 20241, with tau_exp >= 2: 2733
+>Z clean graphs 29505, with tau_exp >= 2: 5265
+>Z clean graphs 19830, with tau_exp >= 2: 2910
+>Z clean graphs 27155, with tau_exp >= 2: 4130
+>Z clean graphs 19671, with tau_exp >= 2: 2330
+>Z clean graphs 29086, with tau_exp >= 2: 4925
+>Z clean graphs 29015, with tau_exp >= 2: 4896
+== t3n15
+>Z clean graphs 253587, with tau_exp >= 3: 0
+>Z clean graphs 181423, with tau_exp >= 3: 0
+>Z clean graphs 220728, with tau_exp >= 3: 0
+>Z clean graphs 186983, with tau_exp >= 3: 0
+>Z clean graphs 244240, with tau_exp >= 3: 0
+>Z clean graphs 235887, with tau_exp >= 3: 0
+>Z clean graphs 189743, with tau_exp >= 3: 0
+>Z clean graphs 181025, with tau_exp >= 3: 0
+>Z clean graphs 227355, with tau_exp >= 3: 0
+>Z clean graphs 182245, with tau_exp >= 3: 0
+>Z clean graphs 174560, with tau_exp >= 3: 0
+>Z clean graphs 217693, with tau_exp >= 3: 0
+== t3n16
+>Z clean graphs 1252625, with tau_exp >= 3: 0
+>Z clean graphs 1454545, with tau_exp >= 3: 0
+>Z clean graphs 1342224, with tau_exp >= 3: 0
+>Z clean graphs 1666021, with tau_exp >= 3: 0
+>Z clean graphs 1363206, with tau_exp >= 3: 0
+>Z clean graphs 1166421, with tau_exp >= 3: 0
+>Z clean graphs 1167154, with tau_exp >= 3: 1
+>Z clean graphs 1210760, with tau_exp >= 3: 0
+>Z clean graphs 1097866, with tau_exp >= 3: 0
+>Z clean graphs 927604, with tau_exp >= 3: 0
+>Z clean graphs 1381774, with tau_exp >= 3: 0
+>Z clean graphs 1618475, with tau_exp >= 3: 1
+== kept graphs, n = 16
+O???E?oBDOJ?SeTaFwE\?
+O???C@?MDGAg{?ZoE{?T[
