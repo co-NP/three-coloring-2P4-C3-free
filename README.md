@@ -2,7 +2,7 @@
 
 Author: Shahid Hussain, IBA Karachi
 
-This repository has the programs and graph data for the paper *Three-coloring (2P4,C3)-free graphs: the C5-free case and a branching-width conjecture*.
+This repository has the programs and graph data for the paper *Three-coloring (2P4,C3)-free graphs: the C5-free case and a family with unbounded branching width*.
 
 All graphs are stored in graph6 format, one graph per line.
 
@@ -52,14 +52,21 @@ The forbidden graphs are not part of the patch. They are read from the input fil
 | Computational proof of Corollary 1.2 | `code/expand` with seeds C7 and C9 | |
 | Table 4: clean graphs, n ≤ 14 | `gen/geng_clean -tCd3 N`, then remove graphs with a cutset of two adjacent vertices (`has_edge_cutset` in `crit3/clean.py`) | `data/clean_n8.g6` … `data/clean_n14.g6` |
 | Table 4: largest τ_exp | `python3 -m crit3.tau_exposed data/clean_nN.g6` | `data/tauexp_n14.log` for n = 14 |
-| Adversarial search (Section 7.2 and Appendix A) | `python3 -m crit3.adversarial ../data/seeds_n14_minR2.g6 BEAM 40 200 SEED tauexp DUMP` (from `code/`), with BEAM = 30 and SEED = 1, …, 5, and BEAM = 229 and SEED = 1 | `data/adv_tauexp.log` (original run, seed not recorded); `data/adversarial/` (reruns: logs and every evaluated graph; the run with BEAM = 229 was stopped after 13 steps, at 27 vertices) |
+| Adversarial search with score max τ_exp (Section 7.3 and Appendix A) | `python3 -m crit3.adversarial ../data/seeds_n14_minR2.g6 BEAM 40 200 SEED tauexp DUMP` (from `code/`), with BEAM = 30 and SEED = 1, …, 5, and BEAM = 229 and SEED = 1 | `data/adv_tauexp.log` (original run, seed not recorded); `data/adversarial/` (reruns: logs and every evaluated graph; the run with BEAM = 229 was stopped after 13 steps, at 27 vertices) |
 | Solver against SAT (Section 7.2) | `python3 -m crit3.solver_check FILE [JOBS] [EXPECT]` | |
-| Domination number 5 at n = 16 (Section 7.3) | `gen/geng_gamma5` | `data/gamma5_n16.g6`, and `data/gamma5_adversarial.g6` for 19 to 21 vertices |
+| Domination number 5 at n = 16 (Section 7.4) | `gen/geng_gamma5` | `data/gamma5_n16.g6`, and `data/gamma5_adversarial.g6` for 19 to 21 vertices |
 | No induced P4 leaving at most two vertices undominated, n = 18 | `crit3/adversarial.py`, `crit3/extremal_p4.py` | the graph6 code printed in the paper |
-| Data for problems (A) and (B) of Section 6.3 | `crit3/anchors2.py`, `crit3/mq.py` | |
-| Expansion search for case (B) (Section 8) | `python3 -m crit3.searchB MAXN --smart` | |
-| Question 2 (homomorphism to C5) | `python3 -m crit3.hom 5 FILE...` | |
-| Question 3 (strict balance) | `python3 -m crit3.balanced FILE...` | |
+| Adversarial search with score max number of exposed vertices; graphs with τ_exp = 3 (Section 7.3 and Appendix A) | `python3 -m crit3.adversarial ../data/counterexF/xsize_seeds.g6 30 14 150 1 xsize` (from `code/`); the seed file holds the 22 graphs of `data/gamma5_n16.g6` followed by the 29 graphs of `data/crit_n16.g6` that have four exposed vertices for some cycle and colouring. Append a file name to write every evaluated graph. | `data/counterexF/adv_xsize.log` (log of the original run, made before the program printed its parameters; its scores are labelled (minR,gamma) but are (max \|X\|, max τ_exp)); `data/counterexF/tauexp3.g6` (the 65 graphs it printed); `data/counterexF/tauexp3_n17_18.g6` (the graphs with τ_exp = 3 and 17 or 18 vertices, from a rerun of the first two steps with a dump file) |
+| Search with score max τ_exp started from the 65 graphs (Appendix A) | `python3 -m crit3.adversarial ../data/counterexF/tauexp3.g6 30 8 120 2 tauexp` | `data/counterexF/adv_tauexp_from65.log` (original run, same label caveat: scores are (max τ_exp, minR); that run printed only graphs with τ_exp ≥ 4, while the published program also prints those with τ_exp = 3) |
+| Widths of the graphs with τ_exp = 3, worst and best cycle (Section 7.3) | `python3 -m crit3.cex_stats FILE` | |
+| Independent check of the graphs with 17 and 21 vertices (networkx only) | `python3 crit3/verify_cex.py GRAPH6` | |
+| Search for index-uniform rules (Section 7.3 and Appendix A) | `python3 -m crit3.grow_designs` (K = 5 indices, two extra classes) | `data/counterexF/grow_designs_K5.log` |
+| Theorem 6.8(a): G_1 and G_2 are clean; Theorem 6.8(b): G_8 has no induced 2P4 | `python3 -m crit3.gk_checks clean 1`, `python3 -m crit3.gk_checks p4 8`; second program: `python3 -m crit3.family_Gk` (construction and tests in `crit3/uniform_designs.py`), for k = 2, …, 9 | |
+| Theorem 6.8(d), k ≤ 7 (Lemma 6.9 reduces k ≥ 8 to these) | `python3 -m crit3.gk_checks seed K` for K = 1, …, 7 | |
+| Independent brute-force check of G_3, G_4, G_5 (networkx only) | `python3 crit3/verify_family.py GRAPH6 R_POSITIONS` | `data/counterexF/family_Gk.txt` (graph6 codes of G_3, …, G_6 and the positions of r_1, …, r_k) |
+| Widths of G_3, …, G_6, worst and best cycle (Section 7.3) | `python3 -m crit3.cex_stats FILE` | |
+| Question 3 (homomorphism to C5) | `python3 -m crit3.hom 5 FILE...` | |
+| Question 4 (strict balance) | `python3 -m crit3.balanced FILE...` | |
 
 ## τ_exp over all colorings
 

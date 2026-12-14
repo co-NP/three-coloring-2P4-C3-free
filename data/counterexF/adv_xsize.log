@@ -1,0 +1,80 @@
+start: n=16 beam=30 best (minR,gamma)=(4, 2)
+n=17: 226 clean extensions, (minR,gamma) distribution {(2, 1): 15, (2, 2): 4, (3, 1): 4, (3, 2): 64, (4, 1): 17, (4, 2): 113, (4, 3): 1, (5, 1): 1, (5, 2): 7}
+n=18: 167 clean extensions, (minR,gamma) distribution {(2, 1): 3, (2, 2): 3, (3, 1): 1, (3, 2): 66, (4, 1): 2, (4, 2): 57, (4, 3): 2, (5, 1): 3, (5, 2): 28, (5, 3): 2}
+n=19: 137 clean extensions, (minR,gamma) distribution {(2, 2): 1, (3, 2): 31, (4, 2): 43, (5, 2): 51, (5, 3): 11}
+n=20: 128 clean extensions, (minR,gamma) distribution {(2, 2): 1, (3, 2): 13, (4, 2): 22, (4, 3): 4, (5, 2): 45, (5, 3): 43}
+n=21: 62 clean extensions, (minR,gamma) distribution {(2, 2): 1, (3, 2): 9, (4, 2): 11, (4, 3): 1, (5, 2): 10, (5, 3): 29, (6, 3): 1}
+   FOUND (minR,gamma) (6, 3) T?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O
+n=22: 63 clean extensions, (minR,gamma) distribution {(4, 2): 12, (4, 3): 2, (5, 2): 3, (5, 3): 39, (6, 3): 7}
+   FOUND (minR,gamma) (6, 3) U?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}?
+   FOUND (minR,gamma) (6, 3) U?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O\D@O
+   FOUND (minR,gamma) (6, 3) U?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NC?
+   FOUND (minR,gamma) (6, 3) U?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?
+   FOUND (minR,gamma) (6, 3) U?AA@?OaF?@W[CHkGmBw?WK??JwH[BX?Hco??NC?
+   FOUND (minR,gamma) (6, 3) U?AA@?OaF?@W[CHkGmBw?WK??JwH[BX?HsSC?NC?
+   FOUND (minR,gamma) (6, 3) U?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVPsSD?NC?
+n=23: 45 clean extensions, (minR,gamma) distribution {(4, 2): 5, (5, 3): 25, (6, 3): 15}
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgI?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BggI?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBggG?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBHgG?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBggI?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBH_B?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBHgI?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKO?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[BX?Hco??NCC?Nr?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[BX?HsSC?NC??^q?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVPsSD?NC??^o?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVPsSD?NCC?No?
+   FOUND (minR,gamma) (6, 3) V?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBH_A?
+n=24: 37 clean extensions, (minR,gamma) distribution {(4, 2): 5, (5, 3): 2, (6, 3): 30}
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgI?_p?
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgIMa_g
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BggIKe_g
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBggG?@~C
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBHgGMa__
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBHgG?@~C
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBggIKe?K
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBggI?@~?
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBH_BKe_g
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBH_BMa_g
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBHgIMa_g
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBHgI?_p?
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKOKe_g
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKOKe?K
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKOMa_g
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[BX?Hco??NCC?NrKe__
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[BX?HsSC?NC??^qO?~G
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVPsSD?NC??^oO?~?
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVPsSD?NCC?No?@~?
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVPsSD?NCC?No?_p?
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBggGKe__
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBH_AMa__
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBH_AKe__
+   FOUND (minR,gamma) (6, 3) W?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBggIKe_g
+n=25: 16 clean extensions, (minR,gamma) distribution {(4, 2): 2, (6, 3): 13, (7, 3): 1}
+   FOUND (minR,gamma) (7, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgI?_p?XK@S
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgI?_p?\D@O
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgIMa_gXK?S
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBggG?@~CXK?P
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBggIKe?KXL@O
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBH_BMa_gXL@O
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBH_BMa_g?B}A
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKOKe?KXL@O
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKOMa_g?B}?
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[BX?Hco??NCC?NrKe__\D@?
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBH_AMa__XL@?
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBH_BKe_g\D@O
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[C?Npk_D?NCBH_AMa__?B}I
+   FOUND (minR,gamma) (6, 3) X?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBggI?@~?XK?X
+n=26: 9 clean extensions, (minR,gamma) distribution {(4, 2): 1, (6, 3): 4, (7, 3): 4}
+   FOUND (minR,gamma) (7, 3) Y?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgI?_p?XK@S\D@O?
+   FOUND (minR,gamma) (7, 3) Y?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKOMa_g?B}?XK@W_
+   FOUND (minR,gamma) (7, 3) Y?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgI?_p?\D@OXK@S?
+   FOUND (minR,gamma) (6, 3) Y?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NCBH_BKe_g\D@O@@a??
+   FOUND (minR,gamma) (6, 3) Y?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVO?{O_@}BHgIMa_gXK?S?A]B_
+   FOUND (minR,gamma) (6, 3) Y?AA@?OaF?@W[CHkGmBw?WK??JwH[?OVQ?Fw?NC?GKOKe?KXL@O\D@O?
+n=27: 1 clean extensions, (minR,gamma) distribution {(4, 2): 1}
+n=28: 1 clean extensions, (minR,gamma) distribution {(4, 2): 1}
+n=29: 2 clean extensions, (minR,gamma) distribution {(4, 2): 2}
+n=30: 8 clean extensions, (minR,gamma) distribution {(4, 2): 8}

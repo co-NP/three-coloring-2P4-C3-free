@@ -1,0 +1,6 @@
+depth 1 survivors 54 {'deg': 54}
+CLEAN {'p': 'B1', 'q': 'B2', 'r': 'N2', 't': 'A1', 'u': 'B3'} {('p', 'q'): 'diff', ('p', 'r'): 'same', ('q', 'r'): 'same', ('p', 't'): 'diff', ('r', 't'): 'same', ('q', 'u'): 'diff', ('t', 'u'): 'all'}
+CLEAN {'p': 'B1', 'q': 'B2', 'r': 'N2', 't': 'A2', 'u': 'B0'} {('p', 'q'): 'diff', ('p', 'r'): 'same', ('q', 'r'): 'same', ('q', 't'): 'diff', ('r', 't'): 'same', ('p', 'u'): 'diff', ('t', 'u'): 'all'}
+CLEAN {'p': 'B1', 'q': 'B2', 'r': 'N2', 't': 'B0', 'u': 'A2'} {('p', 'q'): 'diff', ('p', 'r'): 'same', ('q', 'r'): 'same', ('p', 't'): 'diff', ('q', 'u'): 'diff', ('r', 'u'): 'same', ('t', 'u'): 'all'}
+CLEAN {'p': 'B1', 'q': 'B2', 'r': 'N2', 't': 'B3', 'u': 'A1'} {('p', 'q'): 'diff', ('p', 'r'): 'same', ('q', 'r'): 'same', ('q', 't'): 'diff', ('p', 'u'): 'diff', ('r', 'u'): 'same', ('t', 'u'): 'all'}
+depth 2 survivors 3628 {'deg': 3504, 'dom': 120, 'clean': 4}

@@ -7,7 +7,9 @@ no edge cutset), choosing among sampled valid extensions one that maximises
 
 Usage: python3 -m crit3.adversarial SEEDFILE BEAM STEPS SAMPLES RNGSEED [OBJ [DUMPFILE]]
 
-OBJ is minR (default), gamma, residual or tauexp.  With OBJ = tauexp the score is
+OBJ is minR (default), gamma, residual, tauexp or xsize.  With OBJ = xsize the score is
+(max |X|, tau_exp), where |X| is the number of exposed vertices, maximised over all induced
+5-cycles and colourings.  With OBJ = tauexp the score is
 (tau_exp, minR), where tau_exp is the largest value over all induced 5-cycles and
 colourings.  If DUMPFILE is given, every clean extension evaluated is appended to
 it in graph6 format (one line per evaluation, not reduced up to isomorphism).
@@ -97,6 +99,12 @@ OBJ = "minR"
 
 
 def score(adj):
+    if OBJ == "xsize":
+        from crit3.xsize import work as xwork
+        from crit3.tau_exposed import tau_exp_max
+
+        G = adj_to_graph(adj)
+        return (xwork(to_g6(G))[0], tau_exp_max(G))
     if OBJ == "tauexp":
         from crit3.tau_exposed import tau_exp_max
 
@@ -118,6 +126,7 @@ LABEL = {
     "gamma": "(gamma,minR)",
     "residual": "(residual,minR)",
     "tauexp": "(tau_exp,minR)",
+    "xsize": "(max_X,tau_exp)",
 }
 
 
@@ -160,7 +169,9 @@ def main(seedfile, beam, steps, samples, rseed, dump=None):
             if out:
                 out.write(g6 + "\n")
             hit = (
-                (sc[0] >= 3)
+                (sc[0] >= 6)
+                if OBJ == "xsize"
+                else (sc[0] >= 3)
                 if OBJ in ("residual", "tauexp")
                 else (
                     max(sc) >= 5

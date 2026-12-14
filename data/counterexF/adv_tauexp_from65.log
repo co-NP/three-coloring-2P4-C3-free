@@ -1,0 +1,6 @@
+start: n=22 beam=30 best (minR,gamma)=(3, 1)
+n=23: 18 clean extensions, (minR,gamma) distribution {(3, 1): 18}
+n=24: 26 clean extensions, (minR,gamma) distribution {(3, 1): 26}
+n=25: 14 clean extensions, (minR,gamma) distribution {(3, 1): 14}
+n=26: 6 clean extensions, (minR,gamma) distribution {(3, 1): 6}
+no valid clean extensions; stop
