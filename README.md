@@ -65,11 +65,11 @@ The forbidden graphs are not part of the patch. They are read from the input fil
 | Independent check of the graphs with 16, 17 and 21 vertices (networkx only) | `python3 crit3/verify_cex.py GRAPH6` | |
 | Search for index-uniform rules (Section 7.3 and Appendix A) | `python3 -m crit3.grow_designs` (K = 5 indices, two extra classes) | `data/counterexF/grow_designs_K5.log` |
 | Theorem 6.8(a): G_1 and G_2 are clean; Theorem 6.8(b): G_8 has no induced 2P4 | `python3 -m crit3.gk_checks clean 1`, `python3 -m crit3.gk_checks p4 8`; second program: `python3 -m crit3.family_Gk` (construction and tests in `crit3/uniform_designs.py`), for k = 2, …, 9 | |
-| Theorem 6.8(d), k ≤ 7 (Lemma 6.9 reduces k ≥ 8 to these) | `python3 -m crit3.gk_checks seed K` for K = 1, …, 7 | |
+| Theorem 6.8(d) and Corollaries 6.9, 6.10 (proved by hand; computer check) | `python3 -m crit3.gk_checks sigma 7` (propagation from the colouring σ on 4,500 random sets in G_4, G_6, G_8 and on all 3,102 induced 5-cycles of G_7); the earlier check of every induced 5-cycle: `python3 -m crit3.gk_checks seed K`, K = 1, …, 8 | |
 | Independent brute-force check of G_3, G_4, G_5 (networkx only) | `python3 crit3/verify_family.py GRAPH6 R_POSITIONS` | `data/counterexF/family_Gk.txt` (graph6 codes of G_3, …, G_6 and the positions of r_1, …, r_k) |
 | Widths of G_3, …, G_6, worst and best cycle (Section 7.3) | `python3 -m crit3.cex_stats FILE` | |
-| Question 3 (homomorphism to C5) | `python3 -m crit3.hom 5 FILE...` | |
-| Question 4 (strict balance) | `python3 -m crit3.balanced FILE...` | |
+| Question 2 (homomorphism to C5) | `python3 -m crit3.hom 5 FILE...` | |
+| Question 3 (strict balance) | `python3 -m crit3.balanced FILE...` | |
 
 ## τ_exp over all colorings
 

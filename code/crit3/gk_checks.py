@@ -9,6 +9,11 @@ G_k: cycle c0..c4; for j in [k]: p_j ~ c0,c2;  q_j ~ c1,c3;  t_j ~ c1;  u_j ~ c2
   python3 -m crit3.gk_checks seed K    : for every induced C5 C' of G_K, some proper colouring of C' survives
                                          unit propagation and leaves every r_j whose index is not used by C'
                                          with three colours (the paper uses K = 1, ..., 7)
+  python3 -m crit3.gk_checks sigma 7   : Theorem 6.8(d) as a check: for the colouring sigma (c = 1,2,1,2,3; P,U: 2;
+                                         Q,T: 1; R: 3), propagation from sigma on 300 random sets of each size
+                                         1, 3, 5, 8, 12 in G_4, G_6, G_8 (random seed 1) and on every induced C5
+                                         of G_K gives no empty list and leaves every r_j with untouched index
+                                         (none of p_j, q_j, t_j, r_j in the set) with three colours.
 
 Author: Shahid Hussain
 """
@@ -137,6 +142,52 @@ def check_seed(k):
     print("violations:", bad)
 
 
+def sigma(v):
+    if not isinstance(v, tuple):
+        return (0, 1, 0, 1, 2)[v]          # colours 1,2,1,2,3 written as 0,1,0,1,2
+    return {'p': 1, 'q': 0, 't': 0, 'u': 1, 'r': 2}[v[0]]
+
+
+def sigma_violations(G, k, S):
+    L = {v: {0, 1, 2} for v in G}
+    for v in S:
+        L[v] = {sigma(v)}
+    L = propagate(G, L)
+    if L is None:
+        return 1
+    touched = {v[1] for v in S if isinstance(v, tuple) and v[0] in 'pqtr'}
+    return sum(1 for j in range(k) if j not in touched and len(L[('r', j)]) != 3)
+
+
+def check_sigma(kc):
+    import random
+    rng = random.Random(1)
+    bad = tested = 0
+    for k in (4, 6, 8):
+        G = G_k(k)
+        assert all(sigma(a) != sigma(b) for a, b in G.edges()), "sigma not proper"
+        V = list(G)
+        for size in (1, 3, 5, 8, 12):
+            for _ in range(300):
+                bad += sigma_violations(G, k, rng.sample(V, size)); tested += 1
+    print(f"random sets: {tested}, violations: {bad}")
+    G = G_k(kc)
+    cycles = set()
+    for a in G:
+        for b in G[a]:
+            for c in G[b]:
+                if c == a or G.has_edge(a, c):
+                    continue
+                for d in G[c]:
+                    if d in (a, b) or G.has_edge(d, a) or G.has_edge(d, b):
+                        continue
+                    for e in G[d]:
+                        if e not in (a, b, c) and G.has_edge(e, a) and not G.has_edge(e, b) and not G.has_edge(e, c):
+                            cycles.add(frozenset((a, b, c, d, e)))
+    bad = sum(sigma_violations(G, kc, cyc) for cyc in cycles)
+    print(f"G_{kc}: induced 5-cycles {len(cycles)}, violations: {bad}")
+
+
 if __name__ == "__main__":
     what, k = sys.argv[1], int(sys.argv[2])
     if what == "p4":
@@ -146,3 +197,5 @@ if __name__ == "__main__":
             print(f"G_{kk} clean:", is_clean(G_k(kk)))
     elif what == "seed":
         check_seed(k)
+    elif what == "sigma":
+        check_sigma(k)
